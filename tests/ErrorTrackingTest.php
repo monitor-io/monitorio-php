@@ -80,7 +80,7 @@ final class ErrorTrackingTest extends TestBase
 
         $this->assertNull(Ingest::credentialsFromKey(null));
         $this->assertNull(Ingest::credentialsFromKey('   '));
-        $this->assertNull(Ingest::credentialsFromKey('k', 'ftp://cronitor.link'));
+        $this->assertNull(Ingest::credentialsFromKey('k', 'ftp://ingest.monitor.io'));
     }
 
     public function testDsnIsNotAWayToConfigureCapture()
@@ -88,11 +88,11 @@ final class ErrorTrackingTest extends TestBase
         $this->withEnv(['MONITORIO_DSN' => 'https://env_key@ingest.monitor.io/1', 'CRONITOR_DSN' => 'https://env_key@cronitor.link/1', 'MONITORIO_INGEST_KEY' => null, 'CRONITOR_INGEST_KEY' => null], function () {
             $recorded = new \ArrayObject();
 
-            $client = new Client(null, ['dsn' => 'https://ing_abc123@cronitor.link/1']);
+            $client = new Client(null, ['dsn' => 'https://ing_abc123@ingest.monitor.io/1']);
             $client->setTransport($this->recorderTransport($recorded));
             $this->assertNull($client->captureMessage('dsn option and CRONITOR_DSN are not read'));
 
-            $client = new Client(null, ['ingestKey' => 'https://ing_abc123@cronitor.link/1']);
+            $client = new Client(null, ['ingestKey' => 'https://ing_abc123@ingest.monitor.io/1']);
             $client->setTransport($this->recorderTransport($recorded));
             $this->assertNull($client->captureMessage('a DSN is not an ingest key'));
 
@@ -462,7 +462,7 @@ final class ErrorTrackingTest extends TestBase
 
     private function logged(callable $fn)
     {
-        $file = tempnam(sys_get_temp_dir(), 'cronitor-log');
+        $file = tempnam(sys_get_temp_dir(), 'monitorio-log');
         $previous = ini_set('error_log', $file);
         try {
             $fn();
@@ -536,13 +536,13 @@ final class ErrorTrackingTest extends TestBase
             'key' => 'app_0123456789abcdef',
             'name' => 'billing-api',
             'ingest_key' => 'ing_old',
-            'ingest_url' => 'https://cronitor.link',
+            'ingest_url' => 'https://ingest.monitor.io',
         ];
         $rotatedPayload = [
             'key' => 'app_0123456789abcdef',
             'name' => 'payments-api',
             'ingest_key' => 'ing_new',
-            'ingest_url' => 'https://cronitor.link',
+            'ingest_url' => 'https://ingest.monitor.io',
         ];
 
         $listCall = 0;
@@ -561,7 +561,7 @@ final class ErrorTrackingTest extends TestBase
                 }
                 return ['code' => 200, 'content' => json_encode($appPayload)];
             },
-            'patch' => ['code' => 200, 'content' => json_encode(['key' => 'app_0123456789abcdef', 'name' => 'payments-api', 'ingest_key' => 'ing_old', 'ingest_url' => 'https://cronitor.link'])],
+            'patch' => ['code' => 200, 'content' => json_encode(['key' => 'app_0123456789abcdef', 'name' => 'payments-api', 'ingest_key' => 'ing_old', 'ingest_url' => 'https://ingest.monitor.io'])],
             'delete' => ['code' => 204, 'content' => ''],
         ]);
 

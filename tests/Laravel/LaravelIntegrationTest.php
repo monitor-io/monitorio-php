@@ -233,7 +233,7 @@ class LaravelIntegrationTest extends TestCase
         $this->assertSame('laravel.exception_handler', $event['exception']['values'][0]['mechanism']['type']);
         $this->assertFalse($event['exception']['values'][0]['mechanism']['handled']);
 
-        // Direct log records at or above channel level still flow through the stacked cronitor driver.
+        // Direct log records at or above channel level still flow through the stacked monitorio driver.
         Log::error('webhook verification failed', ['provider' => 'stripe']);
 
         $this->assertCount(2, $this->sent);

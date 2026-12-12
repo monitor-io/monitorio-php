@@ -32,7 +32,7 @@ foreach (['', 'Monolog/'] as $directory) {
     }
 }
 
-// test::func() replaces a function by declaring Cronitor\<name>(), and PHP binds an unqualified call
+// test::func() replaces a function by declaring Monitorio\<name>(), and PHP binds an unqualified call
 // to the global function the first time that call runs. Declared here, before any SDK code has run,
 // the replacement works in every test, whatever ran before it.
 test::func('Monitorio', 'curl_getinfo', null);

@@ -22,7 +22,7 @@ final class DedupePerClientTest extends TestBase
 
     public function testASecondClientStillSendsAThrowableThatAnotherClientCaptured()
     {
-        // Two clients are two Cronitor error apps: what one has sent says nothing about the other.
+        // Two clients are two Monitor.io error apps: what one has sent says nothing about the other.
         $billing = $this->client('ing_billing');
         $platform = $this->client('ing_platform');
         $exception = new \RuntimeException('shared failure');

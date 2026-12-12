@@ -38,7 +38,7 @@ final class NetworkGuard
 
     /**
      * The first request line of every connection made since the last call,
-     * for example "CONNECT cronitor.link:443 HTTP/1.1".
+     * for example "CONNECT ingest.monitor.io:443 HTTP/1.1".
      *
      * @return string[]
      */

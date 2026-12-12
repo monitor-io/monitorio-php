@@ -353,7 +353,7 @@ final class ErrorHandlerTest extends TestBase
             'HTTPS' => 'on',
             'HTTP_HOST' => 'shop.example.com',
             'REQUEST_URI' => '/checkout?token=tok_secret&page=2&api_key=k123',
-            'HTTP_USER_AGENT' => 'CronitorTest/1.0',
+            'HTTP_USER_AGENT' => 'MonitorioTest/1.0',
             'HTTP_AUTHORIZATION' => 'Bearer secret-jwt',
             'HTTP_PROXY_AUTHORIZATION' => 'Basic abc',
             'HTTP_COOKIE' => 'session_id=s_123; theme=dark',
@@ -382,7 +382,7 @@ final class ErrorHandlerTest extends TestBase
             'token=[Filtered]&page=2&api_key=[Filtered]',
             RequestData::fromGlobals($server, true)['query_string']
         );
-        $this->assertSame('CronitorTest/1.0', $defaultData['headers']['user-agent']);
+        $this->assertSame('MonitorioTest/1.0', $defaultData['headers']['user-agent']);
         $this->assertSame('[Filtered]', $defaultData['headers']['x-api-key']);
         $this->assertSame('[Filtered]', $defaultData['headers']['x-csrf-token']);
 

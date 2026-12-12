@@ -48,9 +48,9 @@ final class ClientTest extends TestBase
                 ]
             ],
             'checks' => [
-                'cronitor-homepage' => [
+                'monitorio-homepage' => [
                     'request' => [
-                        'url' => 'https://cronitor.io'
+                        'url' => 'https://monitor.io'
                     ],
                     'assertions' => ['response.time < 2s']
                 ]
@@ -90,9 +90,9 @@ final class ClientTest extends TestBase
                     ]
                 ],
                 [
-                    'key' => 'cronitor-homepage',
+                    'key' => 'monitorio-homepage',
                     'type' => 'check',
-                    'request' => ['url' => 'https://cronitor.io'],
+                    'request' => ['url' => 'https://monitor.io'],
                     'assertions' => ['response.time < 2s']
                 ]
             ]
@@ -108,7 +108,7 @@ final class ClientTest extends TestBase
 
         // The default path is relative to the working directory: run in a scratch directory
         // so the test does not leave a monitorio.yaml in the repository.
-        $directory = sys_get_temp_dir() . '/cronitor-php-test-' . bin2hex(random_bytes(6));
+        $directory = sys_get_temp_dir() . '/monitorio-php-test-' . bin2hex(random_bytes(6));
         mkdir($directory);
         $previousDirectory = getcwd();
         chdir($directory);

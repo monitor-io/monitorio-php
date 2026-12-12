@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use RuntimeException;
 
 /**
- * The SDK logs its own warnings to the application's logger. With the cronitor log channel in the
+ * The SDK logs its own warnings to the application's logger. With the monitorio log channel in the
  * default stack, such a warning must not come back as an event.
  */
 class OwnWarningsLogChannelTest extends TestCase

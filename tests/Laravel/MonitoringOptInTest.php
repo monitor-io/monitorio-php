@@ -19,9 +19,9 @@ class MonitoringOptInTest extends TestCase
 
     public function testCoreOnlyUpgradeDoesNotPingUntilMonitoringIsOptedIn(): void
     {
-        $hits = tempnam(sys_get_temp_dir(), 'cronitor-hits-');
+        $hits = tempnam(sys_get_temp_dir(), 'monitorio-hits-');
         @unlink($hits);
-        $router = tempnam(sys_get_temp_dir(), 'cronitor-sink-');
+        $router = tempnam(sys_get_temp_dir(), 'monitorio-sink-');
         file_put_contents($router, '<?php file_put_contents(' . var_export($hits, true) . ', $_SERVER["REQUEST_URI"] . "\n", FILE_APPEND); echo "ok";');
         $port = 20000 + random_int(0, 20000);
         $server = proc_open(

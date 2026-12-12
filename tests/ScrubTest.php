@@ -128,7 +128,7 @@ final class ScrubTest extends TestBase
     {
         $headers = [
             'Referer' => 'https://shop.example.com/reset?token=REFERER-SECRET&page=2&code=OAUTH-CODE#access_token=FRAGMENT-SECRET',
-            'User-Agent' => 'CronitorTest/1.0',
+            'User-Agent' => 'MonitorioTest/1.0',
         ];
         $request = RequestData::build('GET', 'https://shop.example.com/cart', '', $headers, ['sendDefaultPii' => true]);
 
@@ -137,7 +137,7 @@ final class ScrubTest extends TestBase
             $request['headers']['referer']
         );
         $this->assertStringNotContainsString('FRAGMENT-SECRET', json_encode($request));
-        $this->assertSame('CronitorTest/1.0', $request['headers']['user-agent']);
+        $this->assertSame('MonitorioTest/1.0', $request['headers']['user-agent']);
 
         // without sendDefaultPii no query value is sent
         $default = RequestData::build('GET', 'https://shop.example.com/cart', '', $headers);

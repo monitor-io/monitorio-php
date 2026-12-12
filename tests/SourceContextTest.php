@@ -16,7 +16,7 @@ final class SourceContextTest extends TestBase
 
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir() . '/cronitor-source-' . bin2hex(random_bytes(6));
+        $this->directory = sys_get_temp_dir() . '/monitorio-source-' . bin2hex(random_bytes(6));
         mkdir($this->directory . '/app', 0700, true);
         mkdir($this->directory . '/other', 0700, true);
         file_put_contents($this->directory . '/app/small.php', "<?php\n// line two of the project file\n");

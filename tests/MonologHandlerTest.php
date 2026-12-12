@@ -10,7 +10,7 @@ use Monolog\Handler\TestHandler;
 use Monolog\Logger;
 
 /**
- * Cronitor\Monolog\Handler and BreadcrumbHandler, through the public Monolog\Logger API so that the
+ * Monitorio\Monolog\Handler and BreadcrumbHandler, through the public Monolog\Logger API so that the
  * same tests run on Monolog 2 (array records) and Monolog 3 (LogRecord objects).
  */
 final class MonologHandlerTest extends TestBase
