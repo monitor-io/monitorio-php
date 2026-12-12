@@ -5,7 +5,7 @@ namespace Monitorio;
 class Ingest
 {
     const SDK_NAME = 'monitorio-php';
-    const SDK_VERSION = '1.0.0';
+    const SDK_VERSION = '1.7.0';
 
     const DEFAULT_INGEST_URL = 'https://ingest.monitor.io';
     const FAILURE_PAUSE = 30.0;
