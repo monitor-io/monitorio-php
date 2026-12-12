@@ -2,6 +2,8 @@
 
 ![Test](https://github.com/monitor-io/monitorio-php/workflows/Test/badge.svg)
 
+> Moved from [`cronitorio/cronitor-php`](https://github.com/cronitorio/cronitor-php) ([`cronitor/cronitor-php`](https://packagist.org/packages/cronitor/cronitor-php) on Packagist).
+
 [Monitor.io](https://monitor.io/) provides end-to-end monitoring and error tracking for background jobs, websites, APIs, and anything else that can send or receive an HTTP request. This library provides convenient access to the Monitor.io API from applications written in PHP and Laravel. See our [API docs](https://monitor.io/docs/api) for detailed references on configuring monitors and sending telemetry pings.
 
 
