@@ -1,0 +1,9 @@
+/vendor
+.DS_Store
+/coverage
+*.code-workspace
+.phpunit.result.cache
+cache
+composer.lock
+/cronitor.yaml
+/monitorio.yaml
