@@ -96,12 +96,34 @@ class Ingest
         );
     }
 
+    /**
+     * monitorio-php/<version> (php/<php-version>; <os>/<arch>)
+     */
+    public static function userAgent()
+    {
+        static $userAgent = null;
+        if ($userAgent === null) {
+            $runtime = ['php/' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION];
+            $os = strtolower(PHP_OS_FAMILY);
+            $arch = function_exists('php_uname') ? strtolower((string) @php_uname('m')) : '';
+            if ($arch === 'amd64') {
+                $arch = 'x86_64';
+            }
+            if ($os !== '' && $os !== 'unknown') {
+                $runtime[] = $arch !== '' ? $os . '/' . $arch : $os;
+            }
+            $userAgent = self::SDK_NAME . '/' . self::SDK_VERSION . ' (' . implode('; ', $runtime) . ')';
+        }
+
+        return $userAgent;
+    }
+
     public static function requestHeaders($ingestKey)
     {
         return [
             'Content-Type' => 'application/x-sentry-envelope',
             'Content-Encoding' => 'gzip',
-            'User-Agent' => self::SDK_NAME,
+            'User-Agent' => self::userAgent(),
             'X-Sentry-Auth' => self::authHeader($ingestKey),
         ];
     }
