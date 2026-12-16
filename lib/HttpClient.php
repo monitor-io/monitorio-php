@@ -173,7 +173,7 @@ class HttpClient
         $defaultHeaders = [
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
-            "User-Agent" => 'monitorio-php',
+            "User-Agent" => Ingest::userAgent(),
             "Cronitor-Version" => $this->apiVersion,
         ];
         $mergedHeaders = array_merge($defaultHeaders, $headers);

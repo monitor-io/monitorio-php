@@ -113,7 +113,7 @@ final class ErrorTrackingTest extends TestBase
         $this->assertSame('https://ingest.monitor.io/e', $req['url']);
         $this->assertSame('application/x-sentry-envelope', $req['headers']['Content-Type']);
         $this->assertSame('gzip', $req['headers']['Content-Encoding']);
-        $this->assertSame('monitorio-php', $req['headers']['User-Agent']);
+        $this->assertSame(Ingest::userAgent(), $req['headers']['User-Agent']);
         $this->assertSame(
             'Sentry sentry_key=ing_abc123, sentry_version=7, sentry_client=monitorio-php/1.7.1',
             $req['headers']['X-Sentry-Auth']
